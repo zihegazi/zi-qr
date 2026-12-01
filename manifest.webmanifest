@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Zi QR Studio",
+  "short_name": "Zi QR",
+  "description": "Create, scan and batch-generate QR codes. Runs on your device and works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050309",
+  "theme_color": "#050309",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Create a code", "short_name": "Create", "url": "./#create"},
+    {"name": "Scan a code", "short_name": "Scan", "url": "./#scan"},
+    {"name": "Batch codes", "short_name": "Batch", "url": "./#batch"}
+  ]
+}
