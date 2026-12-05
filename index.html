@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zi QR Studio</title>
 <meta name="description" content="Create, scan and batch-generate QR codes. Runs entirely on your device and works offline.">
-<meta name="theme-color" content="#050309">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,13 +33,14 @@
 
 
 :root{
-  color-scheme:dark light;
+  color-scheme:dark;
 
-  --bg:#0d0a16;
-  --surface:#151021;
-  --raised:#1e1830;
-  --line:#342a4d;
-  --line-strong:#54447a;
+  /* AMOLED dark: true black page, near-black surfaces */
+  --bg:#000000;
+  --surface:#0a0810;
+  --raised:#141019;
+  --line:#231c33;
+  --line-strong:#3d3159;
   --text:#efeaf8;
   --muted:#a99fc2;
   --faint:#82789c;
@@ -53,8 +54,8 @@
   --danger:#ef7a68;
   --mark:#7c3aed;
 
-  --chrome:#050309;
-  --chrome-line:#1f1733;
+  --chrome:#000000;
+  --chrome-line:#1a1426;
   --chrome-text:#ece6f7;
   --chrome-muted:#9a8eb8;
 
@@ -65,23 +66,6 @@
   --font:"Readex Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
-@media (prefers-color-scheme:light){
-  :root{
-    --bg:#f3effa;
-    --surface:#ffffff;
-    --raised:#f6f2fc;
-    --line:#ddd3ee;
-    --line-strong:#b6a6d6;
-    --text:#1b1230;
-    --muted:#62567d;
-    --faint:#85799d;
-    --accent:#6d2fc7;
-    --accent-ink:#ffffff;
-    --accent-soft:rgba(109,47,199,.09);
-    --danger:#b83a28;
-  }
-}
-
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -406,8 +390,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .sheet-note{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);min-height:20px}
 .sheet-note.warn{color:var(--danger)}
 
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
-.dl .btn{min-height:44px;padding:0 8px;font-size:14px;gap:6px}
+.dl{display:flex;flex-wrap:nowrap;gap:6px}
+.dl .btn{flex:1 1 0;min-width:0;min-height:36px;padding:0 4px;font-size:12.5px;gap:4px;border-radius:10px}
+.dl .btn .i{width:15px;height:15px}
+@media (max-width:419px){.dl .btn .i{display:none}}
 
 .act{display:flex;gap:10px}
 .create .act{

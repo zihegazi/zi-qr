@@ -2,7 +2,7 @@
 /* Zi QR Studio service worker: keeps the app available offline.
    Optional: change VERSION when you publish a new index.html so users get an "Update" prompt. */
 
-const VERSION = 'v26.12.4';
+const VERSION = 'v26.12.5';
 const CACHE = 'ziqr-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
