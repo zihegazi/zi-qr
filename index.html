@@ -60,8 +60,8 @@
 
   --r-card:18px;
   --r-ctl:12px;
-  --navh:64px;
-  --railw:88px;
+  --navh:0px;
+  --railw:64px;
   --font:"Readex Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
@@ -107,9 +107,10 @@ h1,h2,h3,p{margin:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ---------- app shell ---------- */
-.app{min-height:100dvh}
+.app{min-height:100dvh;display:grid;grid-template-columns:var(--railw) minmax(0,1fr)}
 
 .topbar{
+  display:none!important;
   position:sticky;top:0;z-index:25;
   display:flex;align-items:center;gap:10px;
   padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
@@ -120,26 +121,47 @@ h1,h2,h3,p{margin:0}
 .brand img{width:30px;height:30px;border-radius:8px;display:block}
 .topbar .spacer{flex:1}
 
+/* Left icon rail (all screen sizes) */
 .nav{
-  position:fixed;inset:auto 0 0 0;z-index:30;
-  height:calc(var(--navh) + env(safe-area-inset-bottom));
-  padding:0 6px env(safe-area-inset-bottom);
-  display:flex;gap:4px;
-  background:var(--chrome);border-top:1px solid var(--chrome-line);
+  position:sticky;top:0;z-index:30;height:100dvh;
+  display:flex;flex-direction:column;align-items:stretch;gap:6px;
+  padding:calc(env(safe-area-inset-top) + 10px) 6px calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 6px);
+  background:var(--chrome);border-inline-end:1px solid var(--chrome-line);
 }
-.nav .brand,.nav .nav-foot{display:none}
+.nav .brand{display:flex;justify-content:center;margin-bottom:4px;color:var(--chrome-text)}
+.nav .brand span{display:none}
+.nav .brand img{width:36px;height:36px;border-radius:10px}
+.nav-list{
+  flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;
+}
+.nav-list::-webkit-scrollbar{display:none}
+.nav-sep{flex:none;height:1px;background:var(--chrome-line);margin:6px 8px}
 .nav-btn{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   border:0;background:none;color:var(--chrome-muted);cursor:pointer;
-  font-size:12px;font-weight:500;padding:6px 4px;border-radius:14px;
+  font-size:11px;font-weight:500;line-height:1.2;text-align:center;padding:3px 2px;border-radius:12px;
 }
+.nav-btn .lbl{display:none}
 .nav-btn .ico{
-  display:grid;place-items:center;width:52px;height:30px;border-radius:15px;
+  display:grid;place-items:center;width:44px;height:40px;border-radius:12px;
   transition:background .18s,color .18s;
 }
+.nav-btn:hover .ico{background:rgba(255,255,255,.06)}
 .nav-btn[aria-selected="true"]{color:var(--chrome-text)}
 .nav-btn[aria-selected="true"] .ico{background:rgba(181,124,245,.22);color:#d6b4ff}
 .nav-btn:focus-visible{outline-color:#d6b4ff}
+.nav-foot{display:flex;flex-direction:column;gap:8px;align-items:center;padding-top:8px;border-top:1px solid var(--chrome-line)}
+.nav-foot .nav-btn{align-self:stretch}
+.nav-foot .net span{display:none}
+.nav-foot .net{padding:7px;border-radius:50%}
+.nav .install-btn{width:40px;height:40px}
+.nav .install-btn span{display:none}
+
+/* Style page */
+.style-page{max-width:760px;display:flex;flex-direction:column;gap:14px}
+.style-page .acc-wrap > h2{display:none}
+.style-page .acc:first-of-type{margin-top:0}
 
 .net{
   display:inline-flex;align-items:center;gap:6px;
@@ -525,24 +547,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
    ============================================================ */
 @media (min-width:760px){
   .sheet{max-width:340px}
-  .topbar{display:none}
-  .app{display:grid;grid-template-columns:var(--railw) minmax(0,1fr)}
-
-  .nav{
-    position:sticky;top:0;inset:auto;height:100dvh;
-    flex-direction:column;gap:6px;align-items:stretch;
-    padding:22px 10px calc(18px + env(safe-area-inset-bottom));
-    border-top:0;border-inline-end:1px solid var(--chrome-line);
-  }
-  .nav .brand{display:flex;justify-content:center;margin-bottom:18px;color:var(--chrome-text)}
-  .nav .brand span{display:none}
+  :root{--railw:88px}
+  .nav{padding-inline:8px}
   .nav .brand img{width:40px;height:40px;border-radius:11px}
-  .nav-btn{flex:none;padding:10px 4px}
-  .nav-foot{display:flex!important;flex-direction:column;gap:10px;align-items:center;margin-top:auto}
-  .nav-foot .net span{display:none}
-  .nav-foot .net{padding:7px;border-radius:50%}
-  .nav .install-btn{width:44px;height:44px}
-  .nav .install-btn span{display:none}
+  .nav-btn{padding:5px 2px}
+  .nav-btn .lbl{display:block}
+  .nav-btn .ico{width:48px;height:32px;border-radius:16px}
 
   main{padding:32px 32px 56px}
   .page-head{margin-bottom:24px}
@@ -577,8 +587,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
   .nav .brand{justify-content:flex-start;padding-inline:8px;font-size:19px}
   .nav .brand span{display:inline}
   .nav .brand img{width:36px;height:36px}
-  .nav-btn{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:6px 8px}
-  .nav-btn .ico{width:40px;height:40px;border-radius:12px}
+  .nav-btn{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:4px 8px;text-align:start}
+  .nav-btn .lbl{display:inline}
+  .nav-btn .ico{width:38px;height:38px;border-radius:12px}
+  .nav-sep{margin:8px}
   .nav-btn[aria-selected="true"]{background:rgba(255,255,255,.05)}
   .nav-foot{align-items:stretch}
   .nav-foot .net{border-radius:99px;padding:6px 12px;justify-content:center}
@@ -667,16 +679,52 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
   <!-- Navigation: bottom bar on phones, side rail on larger screens -->
   <nav class="nav" role="tablist" aria-label="Sections">
     <div class="brand"><img src="data:image/png;base64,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" alt="" width="36" height="36"><span>Zi QR Studio</span></div>
-    <button type="button" class="nav-btn" role="tab" id="tab-gen" data-tab="gen" aria-controls="panel-gen" aria-selected="true">
-      <span class="ico"><svg class="i"><use href="#i-qr-code"/></svg></span><span>Create</span>
-    </button>
-    <button type="button" class="nav-btn" role="tab" id="tab-read" data-tab="read" aria-controls="panel-read" aria-selected="false" tabindex="-1">
-      <span class="ico"><svg class="i"><use href="#i-scan-line"/></svg></span><span>Scan</span>
-    </button>
-    <button type="button" class="nav-btn" role="tab" id="tab-batch" data-tab="batch" aria-controls="panel-batch" aria-selected="false" tabindex="-1">
-      <span class="ico"><svg class="i"><use href="#i-layers"/></svg></span><span>Batch</span>
-    </button>
+    <div class="nav-list">
+      <button type="button" class="nav-btn" role="tab" id="tab-read" data-tab="read" aria-controls="panel-read" aria-selected="false" tabindex="-1" title="Scan" aria-label="Scan">
+        <span class="ico"><svg class="i"><use href="#i-scan-line"/></svg></span><span class="lbl">Scan</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-batch" data-tab="batch" aria-controls="panel-batch" aria-selected="false" tabindex="-1" title="Batch" aria-label="Batch">
+        <span class="ico"><svg class="i"><use href="#i-layers"/></svg></span><span class="lbl">Batch</span>
+      </button>
+      <div class="nav-sep" role="presentation"></div>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-text" data-tab="gen" data-type="text" aria-controls="panel-gen" aria-selected="true" title="Text or link" aria-label="Text or link">
+        <span class="ico"><svg class="i"><use href="#i-link"/></svg></span><span class="lbl">Text or link</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-wifi" data-tab="gen" data-type="wifi" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="Wi‑Fi" aria-label="Wi‑Fi">
+        <span class="ico"><svg class="i"><use href="#i-wifi"/></svg></span><span class="lbl">Wi‑Fi</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-vcard" data-tab="gen" data-type="vcard" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="Contact" aria-label="Contact">
+        <span class="ico"><svg class="i"><use href="#i-contact-round"/></svg></span><span class="lbl">Contact</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-email" data-tab="gen" data-type="email" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="Email" aria-label="Email">
+        <span class="ico"><svg class="i"><use href="#i-mail"/></svg></span><span class="lbl">Email</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-sms" data-tab="gen" data-type="sms" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="SMS" aria-label="SMS">
+        <span class="ico"><svg class="i"><use href="#i-message-square"/></svg></span><span class="lbl">SMS</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-tel" data-tab="gen" data-type="tel" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="Phone" aria-label="Phone">
+        <span class="ico"><svg class="i"><use href="#i-phone"/></svg></span><span class="lbl">Phone</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-geo" data-tab="gen" data-type="geo" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="Location" aria-label="Location">
+        <span class="ico"><svg class="i"><use href="#i-map-pin"/></svg></span><span class="lbl">Location</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-event" data-tab="gen" data-type="event" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="Event" aria-label="Event">
+        <span class="ico"><svg class="i"><use href="#i-calendar-days"/></svg></span><span class="lbl">Event</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-payment" data-tab="gen" data-type="payment" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="Payment" aria-label="Payment">
+        <span class="ico"><svg class="i"><use href="#i-credit-card"/></svg></span><span class="lbl">Payment</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-app" data-tab="gen" data-type="app" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="App link" aria-label="App link">
+        <span class="ico"><svg class="i"><use href="#i-smartphone"/></svg></span><span class="lbl">App link</span>
+      </button>
+      <button type="button" class="nav-btn" role="tab" id="tab-gen-meeting" data-tab="gen" data-type="meeting" aria-controls="panel-gen" aria-selected="false" tabindex="-1" title="Meeting" aria-label="Meeting">
+        <span class="ico"><svg class="i"><use href="#i-video"/></svg></span><span class="lbl">Meeting</span>
+      </button>
+    </div>
     <div class="nav-foot">
+      <button type="button" class="nav-btn" role="tab" id="tab-style" data-tab="style" aria-controls="panel-style" aria-selected="false" tabindex="-1" title="Style" aria-label="Style">
+        <span class="ico"><svg class="i"><use href="#i-sliders-horizontal"/></svg></span><span class="lbl">Style</span>
+      </button>
       <span class="net" hidden><svg class="i"><use href="#i-shield-check"/></svg><span>Works offline</span></span>
       <button type="button" class="install-btn" hidden aria-label="Install app" title="Install app"><svg class="i"><use href="#i-download"/></svg><span>Install app</span></button>
     </div>
@@ -695,8 +743,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 
         <div class="form">
           <div class="card">
-            <h2>Content</h2>
-            <fieldset class="types" aria-label="Content type">
+            <h2 id="contentTitle">Text or link</h2>
+            <fieldset class="types" aria-label="Content type" hidden>
               <label class="type"><input type="radio" name="dataType" value="text" checked><span><svg class="i lg"><use href="#i-link"/></svg>Text or link</span></label>
               <label class="type"><input type="radio" name="dataType" value="wifi"><span><svg class="i lg"><use href="#i-wifi"/></svg>Wi‑Fi</span></label>
               <label class="type"><input type="radio" name="dataType" value="vcard"><span><svg class="i lg"><use href="#i-contact-round"/></svg>Contact</span></label>
@@ -834,88 +882,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
             </div>
           </div>
 
-          <div class="card acc-wrap">
-            <h2>Style</h2>
-
-            <details class="acc">
-              <summary><svg class="i"><use href="#i-palette"/></svg>Colors<svg class="i chev"><use href="#i-chevron-down"/></svg></summary>
-              <div class="acc-body">
-                <div class="grid-2 keep">
-                  <div class="field"><label for="fgColor">Code color</label>
-                    <div class="swatch"><input type="color" id="fgColor" value="#000000"><output for="fgColor">#000000</output></div></div>
-                  <div class="field"><label for="bgColor">Background</label>
-                    <div class="swatch"><input type="color" id="bgColor" value="#ffffff"><output for="bgColor">#ffffff</output></div></div>
-                </div>
-                <label class="switch"><span class="txt"><b>Use a gradient</b><small>Blend the code color into a second color.</small></span><input type="checkbox" id="gradientEnable" role="switch"></label>
-                <div id="gradientOptions" class="reveal" hidden>
-                  <div class="grid-2">
-                    <div class="field"><label for="gradientColor2">Second color</label>
-                      <div class="swatch"><input type="color" id="gradientColor2" value="#8b3dd8"><output for="gradientColor2">#8b3dd8</output></div></div>
-                    <div class="field"><label for="gradientDir">Direction</label>
-                      <select id="gradientDir">
-                        <option value="diagonal" selected>Diagonal</option>
-                        <option value="horizontal">Horizontal</option>
-                        <option value="vertical">Vertical</option>
-                        <option value="radial">Radial</option>
-                      </select></div>
-                  </div>
-                </div>
-              </div>
-            </details>
-
-            <details class="acc">
-              <summary><svg class="i"><use href="#i-qr-code"/></svg>Shape<svg class="i chev"><use href="#i-chevron-down"/></svg></summary>
-              <div class="acc-body">
-                <fieldset class="field"><legend>Dots</legend>
-                  <div class="seg" role="radiogroup">
-                    <label><input type="radio" name="moduleStyle" value="square"><span><svg class="i"><use href="#i-mod-square"/></svg>Square</span></label>
-                    <label><input type="radio" name="moduleStyle" value="dots" checked><span><svg class="i"><use href="#i-mod-dots"/></svg>Dots</span></label>
-                    <label><input type="radio" name="moduleStyle" value="rounded"><span><svg class="i"><use href="#i-mod-rounded"/></svg>Rounded</span></label>
-                  </div>
-                  <span class="hint" id="dotsHint">Dots look softer, but some scanners struggle with them, including this app’s built-in reader on Safari and Firefox. Test a printed code before you use it.</span></fieldset>
-                <fieldset class="field"><legend>Corners</legend>
-                  <div class="seg" role="radiogroup">
-                    <label><input type="radio" name="finderStyle" value="square"><span><svg class="i"><use href="#i-fnd-square"/></svg>Square</span></label>
-                    <label><input type="radio" name="finderStyle" value="circle" checked><span><svg class="i"><use href="#i-fnd-circle"/></svg>Circle</span></label>
-                    <label><input type="radio" name="finderStyle" value="rounded"><span><svg class="i"><use href="#i-fnd-rounded"/></svg>Rounded</span></label>
-                  </div></fieldset>
-              </div>
-            </details>
-
-            <details class="acc">
-              <summary><svg class="i"><use href="#i-image"/></svg>Logo and frame<svg class="i chev"><use href="#i-chevron-down"/></svg></summary>
-              <div class="acc-body">
-                <label class="switch"><span class="txt"><b>Logo in the center</b><small>Switches accuracy to H so the code still scans.</small></span><input type="checkbox" id="logoEnable" role="switch"></label>
-                <div id="logoOptions" class="reveal" hidden>
-                  <div class="field"><label for="logoFile">Logo image</label><input type="file" id="logoFile" accept="image/*"></div>
-                  <div class="field"><label for="logoSizeInput">Logo size (%)</label><input type="number" id="logoSizeInput" min="10" max="30" step="1" value="18" inputmode="numeric">
-                    <span class="hint">Keep it under 25% so the code scans reliably.</span></div>
-                </div>
-                <label class="switch"><span class="txt"><b>“Scan me” frame</b><small>Adds a border and a line of text under the code.</small></span><input type="checkbox" id="frameEnable" role="switch"></label>
-                <div id="frameOptions" class="reveal" hidden>
-                  <div class="field"><label for="frameText">Frame text</label><input type="text" id="frameText" value="" placeholder="SCAN ME" maxlength="30"></div>
-                </div>
-              </div>
-            </details>
-
-            <details class="acc">
-              <summary><svg class="i"><use href="#i-sliders-horizontal"/></svg>Size and accuracy<svg class="i chev"><use href="#i-chevron-down"/></svg></summary>
-              <div class="acc-body">
-                <div class="grid-2 keep">
-                  <div class="field"><label for="sizeInput">Size (px)</label><input type="number" id="sizeInput" min="150" max="2000" step="10" value="512" inputmode="numeric"></div>
-                  <div class="field"><label for="quietInput">Margin (modules)</label><input type="number" id="quietInput" min="0" max="8" step="1" value="1" inputmode="numeric"></div>
-                </div>
-                <fieldset class="field"><legend>Error correction</legend>
-                  <div class="seg" role="radiogroup">
-                    <label><input type="radio" name="ecLevel" value="L"><span>L</span></label>
-                    <label><input type="radio" name="ecLevel" value="M" checked><span>M</span></label>
-                    <label><input type="radio" name="ecLevel" value="Q"><span>Q</span></label>
-                    <label><input type="radio" name="ecLevel" value="H"><span>H</span></label>
-                  </div>
-                  <span class="hint" id="ecHint"></span></fieldset>
-              </div>
-            </details>
-          </div>
         </div>
 
         <div class="side">
@@ -936,11 +902,108 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
           </div>
 
           <div class="act">
-            <button type="button" class="btn quiet" id="resetBtn"><svg class="i"><use href="#i-rotate-ccw"/></svg>Reset style</button>
             <button type="button" class="btn primary" id="generateBtn"><svg class="i"><use href="#i-zap"/></svg>Create code</button>
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ===================== STYLE ===================== -->
+    <section class="panel" id="panel-style" role="tabpanel" aria-labelledby="tab-style">
+      <header class="page-head">
+        <h1>Style</h1>
+        <p>Colors, shape, logo and size. Used for every code you create, including batches.</p>
+      </header>
+
+      <div class="style-page">
+      <div class="card acc-wrap">
+        <h2>Style</h2>
+
+        <details class="acc">
+          <summary><svg class="i"><use href="#i-palette"/></svg>Colors<svg class="i chev"><use href="#i-chevron-down"/></svg></summary>
+          <div class="acc-body">
+            <div class="grid-2 keep">
+              <div class="field"><label for="fgColor">Code color</label>
+                <div class="swatch"><input type="color" id="fgColor" value="#000000"><output for="fgColor">#000000</output></div></div>
+              <div class="field"><label for="bgColor">Background</label>
+                <div class="swatch"><input type="color" id="bgColor" value="#ffffff"><output for="bgColor">#ffffff</output></div></div>
+            </div>
+            <label class="switch"><span class="txt"><b>Use a gradient</b><small>Blend the code color into a second color.</small></span><input type="checkbox" id="gradientEnable" role="switch"></label>
+            <div id="gradientOptions" class="reveal" hidden>
+              <div class="grid-2">
+                <div class="field"><label for="gradientColor2">Second color</label>
+                  <div class="swatch"><input type="color" id="gradientColor2" value="#8b3dd8"><output for="gradientColor2">#8b3dd8</output></div></div>
+                <div class="field"><label for="gradientDir">Direction</label>
+                  <select id="gradientDir">
+                    <option value="diagonal" selected>Diagonal</option>
+                    <option value="horizontal">Horizontal</option>
+                    <option value="vertical">Vertical</option>
+                    <option value="radial">Radial</option>
+                  </select></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><svg class="i"><use href="#i-qr-code"/></svg>Shape<svg class="i chev"><use href="#i-chevron-down"/></svg></summary>
+          <div class="acc-body">
+            <fieldset class="field"><legend>Dots</legend>
+              <div class="seg" role="radiogroup">
+                <label><input type="radio" name="moduleStyle" value="square"><span><svg class="i"><use href="#i-mod-square"/></svg>Square</span></label>
+                <label><input type="radio" name="moduleStyle" value="dots" checked><span><svg class="i"><use href="#i-mod-dots"/></svg>Dots</span></label>
+                <label><input type="radio" name="moduleStyle" value="rounded"><span><svg class="i"><use href="#i-mod-rounded"/></svg>Rounded</span></label>
+              </div>
+              <span class="hint" id="dotsHint">Dots look softer, but some scanners struggle with them, including this app’s built-in reader on Safari and Firefox. Test a printed code before you use it.</span></fieldset>
+            <fieldset class="field"><legend>Corners</legend>
+              <div class="seg" role="radiogroup">
+                <label><input type="radio" name="finderStyle" value="square"><span><svg class="i"><use href="#i-fnd-square"/></svg>Square</span></label>
+                <label><input type="radio" name="finderStyle" value="circle" checked><span><svg class="i"><use href="#i-fnd-circle"/></svg>Circle</span></label>
+                <label><input type="radio" name="finderStyle" value="rounded"><span><svg class="i"><use href="#i-fnd-rounded"/></svg>Rounded</span></label>
+              </div></fieldset>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><svg class="i"><use href="#i-image"/></svg>Logo and frame<svg class="i chev"><use href="#i-chevron-down"/></svg></summary>
+          <div class="acc-body">
+            <label class="switch"><span class="txt"><b>Logo in the center</b><small>Switches accuracy to H so the code still scans.</small></span><input type="checkbox" id="logoEnable" role="switch"></label>
+            <div id="logoOptions" class="reveal" hidden>
+              <div class="field"><label for="logoFile">Logo image</label><input type="file" id="logoFile" accept="image/*"></div>
+              <div class="field"><label for="logoSizeInput">Logo size (%)</label><input type="number" id="logoSizeInput" min="10" max="30" step="1" value="18" inputmode="numeric">
+                <span class="hint">Keep it under 25% so the code scans reliably.</span></div>
+            </div>
+            <label class="switch"><span class="txt"><b>“Scan me” frame</b><small>Adds a border and a line of text under the code.</small></span><input type="checkbox" id="frameEnable" role="switch"></label>
+            <div id="frameOptions" class="reveal" hidden>
+              <div class="field"><label for="frameText">Frame text</label><input type="text" id="frameText" value="" placeholder="SCAN ME" maxlength="30"></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><svg class="i"><use href="#i-sliders-horizontal"/></svg>Size and accuracy<svg class="i chev"><use href="#i-chevron-down"/></svg></summary>
+          <div class="acc-body">
+            <div class="grid-2 keep">
+              <div class="field"><label for="sizeInput">Size (px)</label><input type="number" id="sizeInput" min="150" max="2000" step="10" value="512" inputmode="numeric"></div>
+              <div class="field"><label for="quietInput">Margin (modules)</label><input type="number" id="quietInput" min="0" max="8" step="1" value="1" inputmode="numeric"></div>
+            </div>
+            <fieldset class="field"><legend>Error correction</legend>
+              <div class="seg" role="radiogroup">
+                <label><input type="radio" name="ecLevel" value="L"><span>L</span></label>
+                <label><input type="radio" name="ecLevel" value="M" checked><span>M</span></label>
+                <label><input type="radio" name="ecLevel" value="Q"><span>Q</span></label>
+                <label><input type="radio" name="ecLevel" value="H"><span>H</span></label>
+              </div>
+              <span class="hint" id="ecHint"></span></fieldset>
+          </div>
+        </details>
+      </div>
+
+        <div class="act">
+          <button type="button" class="btn quiet" id="resetBtn"><svg class="i"><use href="#i-rotate-ccw"/></svg>Reset style</button>
+          <button type="button" class="btn primary" id="styleDoneBtn"><svg class="i"><use href="#i-check"/></svg>Done</button>
+        </div>
       </div>
     </section>
 
@@ -1128,14 +1191,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   // ---------- TABS ----------
-  var TAB_TO_HASH = {gen: 'create', read: 'scan', batch: 'batch'};
-  var HASH_TO_TAB = {create: 'gen', scan: 'read', batch: 'batch'};
+  var TAB_TO_HASH = {gen: 'create', read: 'scan', batch: 'batch', style: 'style'};
+  var HASH_TO_TAB = {create: 'gen', scan: 'read', batch: 'batch', style: 'style'};
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.nav-btn'));
 
-  function showTab(tab, updateHash){
+  // "#create" = text, "#create-wifi" = Wi-Fi, etc.
+  function parseHash(){
+    var h = location.hash.replace('#', '');
+    var m = /^create-(\w+)$/.exec(h);
+    if(m){ return {tab: 'gen', type: m[1]}; }
+    return HASH_TO_TAB[h] ? {tab: HASH_TO_TAB[h], type: h === 'create' ? 'text' : null} : null;
+  }
+
+  function setType(type){
+    var r = document.querySelector('input[name="dataType"][value="' + type + '"]');
+    if(r && !r.checked){
+      r.checked = true;
+      r.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+  }
+
+  function showTab(tab, updateHash, type){
     if(!TAB_TO_HASH[tab]){ tab = 'gen'; }
+    if(tab === 'gen'){
+      if(type){ setType(type); }
+      type = getSeg('dataType') || 'text';
+    }
     tabBtns.forEach(function(b){
-      var on = b.dataset.tab === tab;
+      var on = b.dataset.tab === tab && (tab !== 'gen' || b.dataset.type === type);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
     });
@@ -1143,23 +1226,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $('panel-' + tab).classList.add('active');
     if(tab !== 'read'){ stopCamera(); }
     if(updateHash){
-      try{ history.replaceState(null, '', '#' + TAB_TO_HASH[tab]); }catch(e){}
+      var h = tab === 'gen' ? (type === 'text' ? 'create' : 'create-' + type) : TAB_TO_HASH[tab];
+      try{ history.replaceState(null, '', '#' + h); }catch(e){}
     }
     window.scrollTo(0, 0);
   }
   tabBtns.forEach(function(btn, idx){
-    btn.addEventListener('click', function(){ showTab(btn.dataset.tab, true); });
+    btn.addEventListener('click', function(){ showTab(btn.dataset.tab, true, btn.dataset.type); });
     btn.addEventListener('keydown', function(e){
-      var vertical = window.matchMedia('(min-width:760px)').matches;
       var next = null;
-      if(e.key === (vertical ? 'ArrowDown' : 'ArrowRight')){ next = tabBtns[(idx + 1) % tabBtns.length]; }
-      if(e.key === (vertical ? 'ArrowUp' : 'ArrowLeft')){ next = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length]; }
+      if(e.key === 'ArrowDown'){ next = tabBtns[(idx + 1) % tabBtns.length]; }
+      if(e.key === 'ArrowUp'){ next = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length]; }
       if(next){ e.preventDefault(); next.focus(); next.click(); }
     });
   });
   window.addEventListener('hashchange', function(){
-    var t = HASH_TO_TAB[location.hash.replace('#', '')];
-    if(t){ showTab(t, false); }
+    var r = parseHash();
+    if(r){ showTab(r.tab, false, r.type); }
   });
 
   // ---------- DATA TYPE FIELDS ----------
@@ -1171,6 +1254,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     r.addEventListener('change', function(){
       document.querySelectorAll('.field-group').forEach(function(fg){ fg.classList.remove('active'); });
       $('fg-' + dataType.value).classList.add('active');
+      $('contentTitle').textContent = r.nextElementSibling.textContent.trim();
     });
   });
 
@@ -1481,7 +1565,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   // open every style section by default on wide screens
   if(window.matchMedia('(min-width:980px)').matches){
-    document.querySelectorAll('details.acc').forEach(function(d, i){ if(i < 2){ d.open = true; } });
+    document.querySelectorAll('details.acc').forEach(function(d){ d.open = true; });
   }
 
   // ---------- GENERATE QR ----------
@@ -1916,6 +2000,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // the person taps Create code again.
   $('panel-gen').addEventListener('input', markStale);
   $('panel-gen').addEventListener('change', markStale);
+  $('panel-style').addEventListener('input', markStale);
+  $('panel-style').addEventListener('change', markStale);
+  $('styleDoneBtn').addEventListener('click', function(){ showTab('gen', true); });
 
   function download(href, name){
     var link = document.createElement('a');
@@ -2924,8 +3011,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   // ---------- start on the tab named in the URL (used by app shortcuts) ----------
-  var startTab = HASH_TO_TAB[location.hash.replace('#', '')];
-  if(startTab){ showTab(startTab, false); }
+  var start = parseHash();
+  if(start){ showTab(start.tab, false, start.type); }
 
 })();
 

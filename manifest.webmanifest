@@ -15,6 +15,7 @@
   "shortcuts": [
     {"name": "Create a code", "short_name": "Create", "url": "./#create"},
     {"name": "Scan a code", "short_name": "Scan", "url": "./#scan"},
-    {"name": "Batch codes", "short_name": "Batch", "url": "./#batch"}
+    {"name": "Batch codes", "short_name": "Batch", "url": "./#batch"},
+    {"name": "Style", "short_name": "Style", "url": "./#style"}
   ]
 }
